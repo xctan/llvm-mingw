@@ -41,7 +41,7 @@ if [ "$1" = "-f" ]; then
             COFF-i386)
                 format=pe-i386
                 ;;
-            COFF-x86-64)
+            COFF-x86-64|COFF-RISCV64)
                 format=pe-x86-64
                 ;;
             COFF-ARM*)
