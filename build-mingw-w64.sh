@@ -18,7 +18,8 @@ set -e
 
 : ${DEFAULT_WIN32_WINNT:=0x601}
 : ${DEFAULT_MSVCRT:=ucrt}
-: ${MINGW_W64_VERSION:=41eb042358a52011b35350392130dcdc94a8ead8}
+: ${MINGW_W64_REPOSITORY:=https://github.com/xctan/mingw-w64.git}
+: ${MINGW_W64_VERSION:=rv64ec}
 
 CFGUARD_FLAGS="--enable-cfguard"
 
@@ -56,7 +57,7 @@ if [ -z "$CHECKOUT_ONLY" ]; then
 fi
 
 if [ ! -d mingw-w64 ]; then
-    git clone https://github.com/mingw-w64/mingw-w64
+    git clone "${MINGW_W64_REPOSITORY}" mingw-w64
     CHECKOUT=1
 fi
 
